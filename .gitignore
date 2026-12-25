@@ -1,0 +1,37 @@
+# Dependencies (the app itself has none — this is for local tooling/tests)
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Secrets — Gemini keys belong in browser localStorage, never in git
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+secrets.json
+
+# Logs & runtime
+*.log
+npm-debug.log*
+.cache/
+coverage/
+
+# Build / packaging output
+dist/
+build/
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

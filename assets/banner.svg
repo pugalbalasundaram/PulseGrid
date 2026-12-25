@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PulseGrid README hero banner (1280×420).
+     Dark aurora sky, schematic skyline + coastline, agent chips. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img"
+     aria-label="PulseGrid — The city, in real time.">
+  <title>PulseGrid — The city, in real time.</title>
+  <defs>
+    <linearGradient id="b-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0a0b"/>
+      <stop offset="0.55" stop-color="#111113"/>
+      <stop offset="1" stop-color="#141416"/>
+    </linearGradient>
+    <linearGradient id="b-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8f542"/>
+      <stop offset="0.52" stop-color="#c8f542"/>
+      <stop offset="1" stop-color="#9dc72e"/>
+    </linearGradient>
+    <linearGradient id="b-word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4f2ec"/>
+      <stop offset="0.55" stop-color="#e8f7b0"/>
+      <stop offset="1" stop-color="#e8f7b0"/>
+    </linearGradient>
+    <linearGradient id="b-sea" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#222226" stop-opacity="0"/>
+      <stop offset="1" stop-color="#343438" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="b-aurora-a" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#c8f542" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#c8f542" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b-aurora-b" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9dc72e" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#9dc72e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b-aurora-c" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#c8f542" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#c8f542" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="b-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#c8f542" stroke-opacity="0.07"/>
+    </pattern>
+    <clipPath id="b-pin-clip">
+      <path d="M150 58c-40 0-72 31-72 70 0 50 72 112 72 112s72-62 72-112c0-39-32-70-72-70z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1280" height="420" fill="url(#b-bg)"/>
+  <rect width="1280" height="420" fill="url(#b-grid)"/>
+  <ellipse cx="300" cy="40" rx="430" ry="210" fill="url(#b-aurora-a)"/>
+  <ellipse cx="1020" cy="20" rx="470" ry="230" fill="url(#b-aurora-b)"/>
+  <ellipse cx="720" cy="330" rx="520" ry="200" fill="url(#b-aurora-c)"/>
+
+  <!-- schematic coastline + Bay of Bengal, east side -->
+  <path d="M1015 0c38 70 62 128 52 196-9 62 34 112 58 224h155V0z" fill="url(#b-sea)"/>
+  <path d="M1015 0c38 70 62 128 52 196-9 62 34 112 58 224" fill="none"
+        stroke="#c8f542" stroke-opacity="0.65" stroke-width="2.4"/>
+  <g fill="none" stroke="#c8f542" stroke-linecap="round">
+    <path d="M1120 74q22-11 44 0t44 0" stroke-opacity="0.5" stroke-width="2.6"/>
+    <path d="M1146 132q20-10 40 0t40 0" stroke-opacity="0.38" stroke-width="2.4"/>
+    <path d="M1112 196q22-11 44 0t44 0" stroke-opacity="0.45" stroke-width="2.6"/>
+    <path d="M1150 262q20-10 40 0t40 0" stroke-opacity="0.34" stroke-width="2.4"/>
+    <path d="M1130 330q22-11 44 0t44 0" stroke-opacity="0.42" stroke-width="2.6"/>
+  </g>
+  <text x="1206" y="210" fill="#e8f7b0" fill-opacity="0.75" font-size="15" font-weight="600"
+        letter-spacing="5" text-anchor="middle" transform="rotate(90 1206 210)"
+        font-family="Poppins, 'Segoe UI', system-ui, sans-serif">BAY OF BENGAL</text>
+
+  <!-- neural node network, upper right of the sky -->
+  <g stroke="#c8f542" stroke-opacity="0.4" stroke-width="1.6">
+    <line x1="820" y1="66" x2="892" y2="42"/><line x1="892" y1="42" x2="958" y2="78"/>
+    <line x1="820" y1="66" x2="878" y2="116"/><line x1="878" y1="116" x2="958" y2="78"/>
+    <line x1="892" y1="42" x2="878" y2="116"/><line x1="958" y1="78" x2="1010" y2="128"/>
+  </g>
+  <g fill="#111113" stroke="#c8f542" stroke-width="2.4">
+    <circle cx="820" cy="66" r="6"/><circle cx="958" cy="78" r="6"/>
+    <circle cx="878" cy="116" r="5"/><circle cx="1010" cy="128" r="5"/>
+  </g>
+  <circle cx="892" cy="42" r="8" fill="#c8f542" stroke="#f4f2ec" stroke-width="2.4"/>
+
+  <!-- skyline silhouette -->
+  <g fill="#111113">
+    <path d="M0 420V356h54v-34h40v34h30V300h44v56h34V322h52v-48h38v82h30V310h48v46h36V288h42v68h34V330h54v-40h40v66h32V306h46v50h38V326h50v-36h38v66h34V314h48v42h40V336h52v-30h40v50h34V320h46v36h44v64z"/>
+  </g>
+  <path d="M0 356h54v-34h40v34h30V300h44v56h34V322h52v-48h38v82h30V310h48v46h36V288h42v68h34V330h54v-40h40v66h32V306h46v50h38V326h50v-36h38v66h34V314h48v42h40V336h52v-30h40v50h34V320h46v36h44"
+        fill="none" stroke="#c8f542" stroke-opacity="0.35" stroke-width="1.8"/>
+  <g fill="#f4f2ec" opacity="0.85">
+    <rect x="66" y="336" width="6" height="6"/><rect x="140" y="320" width="6" height="6"/>
+    <rect x="268" y="296" width="6" height="6"/><rect x="392" y="330" width="6" height="6"/>
+    <rect x="502" y="312" width="6" height="6"/><rect x="618" y="352" width="6" height="6"/>
+    <rect x="724" y="330" width="6" height="6"/><rect x="836" y="352" width="6" height="6"/>
+    <rect x="946" y="344" width="6" height="6"/><rect x="1052" y="368" width="6" height="6"/>
+  </g>
+  <g fill="#c8f542" opacity="0.9">
+    <rect x="196" y="340" width="6" height="6"/><rect x="452" y="310" width="6" height="6"/>
+    <rect x="664" y="336" width="6" height="6"/><rect x="888" y="330" width="6" height="6"/>
+  </g>
+
+  <!-- logo mark -->
+  <g>
+    <ellipse cx="150" cy="152" rx="104" ry="104" fill="url(#b-aurora-a)"/>
+    <path d="M150 58c-40 0-72 31-72 70 0 50 72 112 72 112s72-62 72-112c0-39-32-70-72-70z"
+          fill="#111113" fill-opacity="0.92" stroke="url(#b-grad)" stroke-width="6.5" stroke-linejoin="round"/>
+    <g clip-path="url(#b-pin-clip)">
+      <g fill="url(#b-grad)">
+        <rect x="94" y="150" width="16" height="62" rx="3"/>
+        <rect x="114" y="124" width="17" height="88" rx="3"/>
+        <rect x="135" y="104" width="18" height="108" rx="3"/>
+        <rect x="157" y="132" width="16" height="80" rx="3"/>
+        <rect x="177" y="156" width="15" height="56" rx="3"/>
+      </g>
+      <g fill="#f4f2ec">
+        <rect x="119" y="138" width="5" height="5"/><rect x="141" y="120" width="5" height="5"/>
+        <rect x="141" y="138" width="5" height="5"/><rect x="162" y="148" width="5" height="5"/>
+      </g>
+      <g stroke="#c8f542" stroke-width="2.6">
+        <line x1="102" y1="142" x2="122" y2="116"/>
+        <line x1="122" y1="116" x2="144" y2="94"/>
+        <line x1="144" y1="94" x2="165" y2="124"/>
+        <line x1="165" y1="124" x2="184" y2="148"/>
+        <line x1="122" y1="116" x2="165" y2="124" opacity="0.55"/>
+      </g>
+      <g fill="#111113" stroke="#e8f7b0" stroke-width="3">
+        <circle cx="102" cy="142" r="6.5"/><circle cx="122" cy="116" r="7.5"/>
+        <circle cx="165" cy="124" r="7.5"/><circle cx="184" cy="148" r="6.5"/>
+      </g>
+      <circle cx="144" cy="94" r="9.5" fill="#c8f542" stroke="#f4f2ec" stroke-width="3"/>
+      <circle cx="144" cy="94" r="3.2" fill="#0a0a0b"/>
+    </g>
+  </g>
+
+  <!-- wordmark + tagline -->
+  <text x="258" y="140" font-family="Poppins, 'Segoe UI', system-ui, sans-serif"
+        font-size="82" font-weight="800" letter-spacing="-1.5" fill="url(#b-word)">PulseGrid</text>
+  <text x="262" y="184" font-family="Poppins, 'Segoe UI', system-ui, sans-serif"
+        font-size="30" font-weight="700" letter-spacing="16" fill="#c8f542">CHENNAI</text>
+  <text x="262" y="224" font-family="Poppins, 'Segoe UI', system-ui, sans-serif"
+        font-size="25" fill="#d8d5cc">The city, in real time.</text>
+  <text x="262" y="254" font-family="Poppins, 'Segoe UI', system-ui, sans-serif"
+        font-size="16.5" fill="#a9a9ad">Multi-agent RAG for traffic, weather, transit and events — ask in English, Tamil or Tanglish.</text>
+
+  <!-- agent chips -->
+  <g font-family="Poppins, 'Segoe UI', system-ui, sans-serif" font-size="15.5" font-weight="600">
+    <g><rect x="262" y="278" width="104" height="34" rx="17" fill="#111113" fill-opacity="0.72" stroke="#c8f542" stroke-opacity="0.65"/>
+       <circle cx="284" cy="295" r="4.5" fill="#c8f542"/><text x="296" y="301" fill="#f4f2ec">Traffic</text></g>
+    <g><rect x="378" y="278" width="112" height="34" rx="17" fill="#111113" fill-opacity="0.72" stroke="#c8f542" stroke-opacity="0.65"/>
+       <circle cx="400" cy="295" r="4.5" fill="#c8f542"/><text x="412" y="301" fill="#f4f2ec">Weather</text></g>
+    <g><rect x="502" y="278" width="104" height="34" rx="17" fill="#111113" fill-opacity="0.72" stroke="#c8f542" stroke-opacity="0.65"/>
+       <circle cx="524" cy="295" r="4.5" fill="#c8f542"/><text x="536" y="301" fill="#f4f2ec">Transit</text></g>
+    <g><rect x="618" y="278" width="100" height="34" rx="17" fill="#111113" fill-opacity="0.72" stroke="#d8d5cc" stroke-opacity="0.65"/>
+       <circle cx="640" cy="295" r="4.5" fill="#d8d5cc"/><text x="652" y="301" fill="#f4f2ec">Events</text></g>
+    <g><rect x="730" y="278" width="82" height="34" rx="17" fill="#111113" fill-opacity="0.72" stroke="#c8f542" stroke-opacity="0.7"/>
+       <circle cx="752" cy="295" r="4.5" fill="#c8f542"/><text x="764" y="301" fill="#f4f2ec">RAG</text></g>
+    <g><rect x="824" y="278" width="108" height="34" rx="17" fill="#111113" fill-opacity="0.72" stroke="#9dc72e" stroke-opacity="0.75"/>
+       <circle cx="846" cy="295" r="4.5" fill="#9dc72e"/><text x="858" y="301" fill="#f4f2ec">Gemini</text></g>
+  </g>
+</svg>

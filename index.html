@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PulseGrid — The city, in real time.. A multi-agent AI city-intelligence command center for Chennai: traffic, weather, transit, events and knowledge agents with retrieval-augmented answers.">
+<meta name="theme-color" content="#0a0a0b">
+<script>document.documentElement.classList.add("js")</script>
+<title>PulseGrid — The city, in real time.</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><span class="backdrop-grid"></span></div>
+
+<a class="skip-link" href="#askInput">Skip to ask PulseGrid</a>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="app-header glass">
+  <div class="brand">
+    <img class="brand-logo" src="assets/favicon.svg" alt="" width="44" height="44"
+         onerror="this.classList.add('logo-fallback');this.removeAttribute('src')">
+    <div class="brand-text">
+      <h1 class="brand-title">Pulse<span class="accent-text">Grid</span></h1>
+      <span class="badge badge-enterprise">Chennai · City Intelligence</span>
+    </div>
+  </div>
+
+  <nav class="dock-nav" aria-label="Primary">
+    <a href="#mapPanel">Live Grid</a>
+    <a href="#askPanel">Ask</a>
+    <a href="#agentsPanel">Agents</a>
+    <a href="#feedsPanel">Feeds</a>
+    <a href="#featuresPanel">Tools</a>
+    <a href="#cityLifePanel">City Life</a>
+  </nav>
+
+  <div class="header-meta">
+    <div class="clock-wrap" title="Chennai local time">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span id="clock" class="clock mono">--:--:--</span>
+      <span class="clock-tz">IST · Chennai</span>
+    </div>
+    <button id="modePill" class="mode-pill mode-demo" type="button"
+            title="Answer engine mode — click to open settings">
+      <span class="mode-dot" aria-hidden="true"></span>
+      <span id="modePillText">Demo Mode</span>
+    </button>
+    <button id="paletteBtn" class="btn btn-ghost btn-kbd" type="button" title="Command palette">
+      <span aria-hidden="true">⌘</span>K
+    </button>
+    <button id="settingsBtn" class="btn btn-ghost" type="button" aria-haspopup="dialog">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span class="btn-label">Settings</span>
+    </button>
+  </div>
+</header>
+
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero-copy">
+    <p class="hero-eyebrow"><span class="live-dot" aria-hidden="true"></span> Chennai city intelligence · 13.08° N, 80.27° E</p>
+    <h2 class="hero-title">The city,<br><span class="accent-text">in real time.</span></h2>
+    <p class="hero-sub">Six specialist agents read Chennai's traffic, weather, metro and memory — then answer with sources you can check, in English, Tamil or Tanglish.</p>
+    <ul class="hero-chips" aria-label="Highlights">
+      <li><strong>6</strong> agents</li>
+      <li><strong>RAG</strong> cited answers</li>
+      <li><strong>3D</strong> live grid</li>
+      <li><strong>EN · தமிழ்</strong> voice</li>
+    </ul>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#askPanel">Ask the city →</a>
+      <a class="btn btn-ghost" href="#cityLifePanel">Explore City Life</a>
+    </div>
+  </div>
+  <div class="hero-visual tilt-wrap" aria-hidden="true">
+    <canvas id="isoCity" class="iso-city"></canvas>
+    <div class="hero-float-card float-a"><span>Metro</span><strong>Blue + Green running</strong></div>
+    <div class="hero-float-card float-b"><span>Congestion</span><strong id="heroCongestion">— / 100</strong></div>
+    <div class="hero-float-card float-c"><span>Agents</span><strong>6 online</strong></div>
+  </div>
+</section>
+
+<!-- ══════════════ LAYOUT ══════════════ -->
+<div class="layout">
+
+  <!-- ── LEFT SIDEBAR ── -->
+  <aside class="sidebar" id="agentsPanel" aria-label="Agent roster">
+    <section class="panel glass spot">
+      <div class="panel-head">
+        <h2>Agent Fleet</h2>
+        <span class="panel-tag" id="agentCount">— online</span>
+      </div>
+      <ul id="agentRoster" class="agent-roster"></ul>
+      <div class="orchestrator-note">
+        <span class="orch-icon" aria-hidden="true">⬡</span>
+        <p>The <strong>Orchestrator</strong> routes every question to the specialists it needs, then fuses their findings with retrieved city knowledge.</p>
+      </div>
+    </section>
+
+    <section class="panel glass spot honesty-panel">
+      <div class="panel-head"><h2>Data Honesty</h2></div>
+      <p id="honestyNote">Answers are grounded in a curated Chennai knowledge base. Live-looking feeds are a <strong>simulation</strong> seeded from typical city patterns — not live government data. Always verify critical travel decisions with official sources.</p>
+      <ul class="honesty-list">
+        <li><span class="dot dot-accent"></span>Curated KB · cited sources</li>
+        <li><span class="dot dot-paper"></span>Simulated telemetry · labelled</li>
+        <li><span class="dot dot-dim"></span>Gemini · optional, your key</li>
+      </ul>
+    </section>
+
+    <section class="panel glass spot shortcuts-panel">
+      <div class="panel-head"><h2>Shortcuts</h2></div>
+      <ul class="shortcut-list">
+        <li><kbd>⌘</kbd><kbd>K</kbd><span>Command palette</span></li>
+        <li><kbd>/</kbd><span>Focus the ask box</span></li>
+        <li><kbd>Esc</kbd><span>Close dialogs</span></li>
+        <li><kbd>Enter</kbd><span>Ask PulseGrid</span></li>
+      </ul>
+    </section>
+  </aside>
+
+  <!-- ── CENTER MAIN ── -->
+  <main class="main-col">
+
+    <!-- KPI strip -->
+    <section class="kpi-strip" aria-label="City key indicators">
+      <article class="kpi-card glass kpi-hero spot" data-kpi="congestion">
+        <div class="kpi-top"><span class="kpi-label">Congestion Index</span><span class="kpi-delta" id="kpiCongestionDelta">—</span></div>
+        <div class="kpi-value"><span id="kpiCongestion">—</span><span class="kpi-unit">/100</span></div>
+        <canvas class="kpi-spark" id="sparkCongestion" width="220" height="36" aria-hidden="true"></canvas>
+        <div class="kpi-sub" id="kpiCongestionSub">Simulated citywide load</div>
+      </article>
+      <article class="kpi-card glass spot" data-kpi="temp">
+        <div class="kpi-top"><span class="kpi-label">Temperature</span><span class="kpi-delta" id="kpiTempDelta">—</span></div>
+        <div class="kpi-value"><span id="kpiTemp">—</span><span class="kpi-unit">°C</span></div>
+        <canvas class="kpi-spark" id="sparkTemp" width="220" height="36" aria-hidden="true"></canvas>
+        <div class="kpi-sub" id="kpiTempSub">Feels like —</div>
+      </article>
+      <article class="kpi-card glass spot" data-kpi="aqi">
+        <div class="kpi-top"><span class="kpi-label">Air Quality · AQI</span><span class="kpi-delta" id="kpiAqiDelta">—</span></div>
+        <div class="kpi-value"><span id="kpiAqi">—</span><span class="kpi-unit" id="kpiAqiBand">—</span></div>
+        <canvas class="kpi-spark" id="sparkAqi" width="220" height="36" aria-hidden="true"></canvas>
+        <div class="kpi-sub">PM2.5 dominant pollutant</div>
+      </article>
+      <article class="kpi-card glass kpi-wide spot" data-kpi="metro">
+        <div class="kpi-top"><span class="kpi-label">Metro Status</span><span class="kpi-delta ok" id="kpiMetroDelta">●</span></div>
+        <div class="kpi-value kpi-value-text" id="kpiMetro">—</div>
+        <canvas class="kpi-spark" id="sparkMetro" width="220" height="36" aria-hidden="true"></canvas>
+        <div class="kpi-sub" id="kpiMetroSub">Blue + Green lines</div>
+      </article>
+    </section>
+
+    <!-- Ask -->
+    <section class="panel glass spot ask-panel" id="askPanel" aria-label="Ask PulseGrid">
+      <div class="panel-head">
+        <h2>Ask the city <span class="accent-text">anything</span></h2>
+        <span class="panel-tag" id="askEngineTag">Multi-agent · RAG grounded</span>
+      </div>
+      <form id="askForm" class="ask-form" autocomplete="off">
+        <div class="ask-input-wrap">
+          <span class="ask-glow" aria-hidden="true"></span>
+          <label class="sr-only" for="askInput">Ask a question about Chennai</label>
+          <input id="askInput" class="ask-input" type="text" maxlength="400"
+                 placeholder="Will Anna Salai flood tonight? Fastest way from Guindy to the airport?"
+                 aria-describedby="askHint">
+          <button id="voiceBtn" class="icon-btn voice-btn" type="button"
+                  title="Ask by voice (English / Tamil)" aria-label="Ask by voice">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            <span class="voice-pulse" aria-hidden="true"></span>
+          </button>
+        </div>
+        <button id="askBtn" class="btn btn-primary ask-btn" type="submit">
+          <span class="ask-btn-text">Ask PulseGrid</span>
+          <span class="ask-btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </form>
+      <p class="ask-hint" id="askHint">English or தமிழ் · grounded in cited Chennai sources · press <kbd>/</kbd> anywhere to focus</p>
+      <div id="sampleChips" class="chip-row" aria-label="Sample questions"></div>
+    </section>
+
+    <!-- Agent trace -->
+    <section class="panel glass spot trace-panel hidden" id="tracePanel" aria-label="Agent execution trace" aria-live="polite">
+      <div class="panel-head">
+        <h2>Agent Trace</h2>
+        <span class="panel-tag mono" id="traceMeta">—</span>
+      </div>
+      <ol id="traceList" class="trace-list"></ol>
+    </section>
+
+    <!-- Answer -->
+    <section class="panel glass spot answer-panel hidden" id="answerPanel" aria-label="PulseGrid answer">
+      <div class="panel-head">
+        <h2>Answer</h2>
+        <div class="answer-head-meta">
+          <span class="panel-tag" id="answerEngine">Demo synthesis</span>
+          <button id="speakBtn" class="icon-btn" type="button" title="Read answer aloud" aria-label="Read answer aloud">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          </button>
+          <button id="copyBtn" class="icon-btn" type="button" title="Copy answer" aria-label="Copy answer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="answer-question" id="answerQuestion"></p>
+      <div class="answer-body" id="answerBody"></div>
+
+      <div class="confidence-row">
+        <span class="confidence-label">Confidence</span>
+        <div class="confidence-track" role="meter" aria-label="Answer confidence"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="confidenceMeter">
+          <div class="confidence-fill" id="confidenceFill"></div>
+        </div>
+        <span class="confidence-value mono" id="confidenceValue">—</span>
+      </div>
+
+      <div id="citationsWrap" class="citations-wrap hidden">
+        <h3 class="citations-title">Sources <span class="citations-count" id="citationsCount"></span></h3>
+        <ol id="citationsList" class="citations-list"></ol>
+      </div>
+
+      <div id="followUpsWrap" class="followups-wrap hidden">
+        <h3 class="followups-title">Dig deeper</h3>
+        <div id="followUps" class="chip-row"></div>
+      </div>
+    </section>
+    <!-- Map -->
+    <section class="panel glass spot map-panel" id="mapPanel" aria-label="Chennai zone map">
+      <div class="panel-head">
+        <h2>Chennai <span class="accent-text">Live Grid</span></h2>
+        <div class="map-legend" aria-hidden="true">
+          <span><i class="legend-dot ok"></i>Flowing</span>
+          <span><i class="legend-dot warn"></i>Busy</span>
+          <span><i class="legend-dot bad"></i>Gridlocked</span>
+          <span><i class="legend-line metro"></i>Metro</span>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <div id="mapContainer" class="map-container">
+          <div class="skeleton skeleton-map" aria-hidden="true"></div>
+        </div>
+        <div class="map-overlay map-overlay-load" aria-hidden="true">
+          <span class="mo-label">City load now</span>
+          <span class="mo-value"><span id="overlayCongestion">—</span><small>/100</small></span>
+          <span class="mo-sub" id="overlayCongestionSub">simulated</span>
+        </div>
+        <div class="map-overlay map-overlay-hint" aria-hidden="true">Tap a zone to inspect →</div>
+      </div>
+      <p class="map-hint">Select any zone to inspect congestion, flood risk and local knowledge.</p>
+    </section>
+
+
+    <section class="panel glass spot features-panel" id="featuresPanel" aria-label="Advanced tools">
+      <div class="panel-head"><h2>Power <span class="accent-text">Tools</span></h2><span class="panel-tag">new</span></div>
+      <div class="feat-tabs" role="tablist">
+        <button class="feat-tab active" data-feat="trip" type="button">◎ Trip Planner</button>
+        <button class="feat-tab" data-feat="whatif" type="button">◐ What-If</button>
+        <button class="feat-tab" data-feat="compare" type="button">⬡ Compare Zones</button>
+        <button class="feat-tab" data-feat="alerts" type="button">● My Alerts</button>
+      </div>
+      <div class="feat-pane" id="pane-trip">
+        <div class="feat-row">
+          <label>From <select id="tripFrom" class="feat-select"></select></label>
+          <button id="tripSwap" class="btn btn-ghost" type="button" title="Swap">⇄</button>
+          <label>To <select id="tripTo" class="feat-select"></select></label>
+          <button id="tripGo" class="btn btn-primary" type="button">Plan trip</button>
+        </div>
+        <div id="tripResults" class="trip-results"><p class="feat-hint">Pick two areas — metro, bus, auto and two-wheeler compared on time, cost and CO₂, with the route drawn on the map.</p></div>
+      </div>
+      <div class="feat-pane hidden" id="pane-whatif">
+        <div class="feat-row feat-sliders">
+          <label>Rain intensity <strong id="rainVal">10 mm/hr</strong><input id="rainSlider" type="range" min="0" max="60" value="10"></label>
+          <label>Peak load <strong id="peakVal">1.0×</strong><input id="peakSlider" type="range" min="50" max="180" value="100"></label>
+        </div>
+        <div id="whatifResults"></div>
+      </div>
+      <div class="feat-pane hidden" id="pane-compare">
+        <div class="feat-row">
+          <label>Zone A <select id="cmpA" class="feat-select"></select></label>
+          <label>Zone B <select id="cmpB" class="feat-select"></select></label>
+          <button id="cmpGo" class="btn btn-primary" type="button">Compare</button>
+        </div>
+        <div id="cmpResults"></div>
+      </div>
+      <div class="feat-pane hidden" id="pane-alerts">
+        <div class="feat-row">
+          <label>Area <select id="subArea" class="feat-select"></select></label>
+          <label>Type <select id="subType" class="feat-select">
+            <option value="all">All alerts</option><option value="traffic">Traffic</option>
+            <option value="weather">Weather / flood</option><option value="transit">Transit</option></select></label>
+          <button id="subGo" class="btn btn-primary" type="button">Subscribe</button>
+        </div>
+        <div id="subList" class="sub-list"></div>
+        <p class="feat-hint">Saved on this device. When a simulated alert matches, PulseGrid pops a toast.</p>
+      </div>
+      <div class="history-wrap">
+        <h3>Recent questions</h3>
+        <div id="historyChips" class="chip-row"><span class="feat-hint">Ask something — it will appear here for one-tap rerun.</span></div>
+      </div>
+    </section>
+
+    <section class="panel glass citylife-panel" id="cityLifePanel" aria-label="City Life">
+      <div class="panel-head"><h2>City <span class="accent-text">Life</span></h2><span class="panel-tag">simulated + curated</span></div>
+      <div class="feat-tabs" role="tablist" aria-label="City Life modules">
+        <button class="feat-tab active" data-life-tab="departures" type="button">Departures</button>
+        <button class="feat-tab" data-life-tab="parking" type="button">Parking</button>
+        <button class="feat-tab" data-life-tab="beaches" type="button">Beach Safety</button>
+        <button class="feat-tab" data-life-tab="food" type="button">Food</button>
+        <button class="feat-tab" data-life-tab="emergency" type="button">Emergency</button>
+        <button class="feat-tab" data-life-tab="events" type="button">Events</button>
+      </div>
+      <div data-life-pane="departures">
+        <div class="dep-board-head"><span>Service</span><span>Route</span><span>Platform</span><span>Crowd</span><span>Departs</span></div>
+        <div id="departureBoard" class="dep-board" aria-live="polite"></div>
+        <p class="feat-hint" id="depStamp">Simulated headways</p>
+      </div>
+      <div data-life-pane="parking" class="hidden">
+        <div class="feat-row"><label>Area <select id="parkingArea" class="feat-select"></select></label></div>
+        <div id="parkingList" class="life-grid"></div>
+        <p class="feat-hint">Availability is simulated. Reservations are a demo held on this device only.</p>
+      </div>
+      <div data-life-pane="beaches" class="hidden">
+        <div id="beachList" class="life-grid"></div>
+        <p class="feat-hint">Simulated conditions. Always follow lifeguard and official coastal warnings.</p>
+      </div>
+      <div data-life-pane="food" class="hidden">
+        <div class="feat-row">
+          <label>Area <select id="foodArea" class="feat-select"></select></label>
+          <label>Cuisine <select id="foodCuisine" class="feat-select"></select></label>
+          <label>Budget <select id="foodBudget" class="feat-select">
+            <option value="1">₹</option><option value="2">₹₹</option><option value="3" selected>₹₹₹</option></select></label>
+          <label class="check-label"><input type="checkbox" id="foodVeg"> Pure veg</label>
+        </div>
+        <div id="foodList" class="life-grid"></div>
+        <p class="feat-hint">Curated sample spots; recommendation ranks rating, budget and area match.</p>
+      </div>
+      <div data-life-pane="emergency" class="hidden">
+        <div id="helplineGrid" class="helpline-grid"></div>
+        <div id="facilityList" class="life-grid"></div>
+        <p class="feat-hint">Informational only. In an emergency call 112 first. Facility listings are samples — verify before travel.</p>
+      </div>
+      <div data-life-pane="events" class="hidden">
+        <div class="feat-row"><label>Category <select id="eventCategory" class="feat-select"></select></label></div>
+        <div id="eventList" class="life-grid"></div>
+        <p class="feat-hint">Curated sample calendar. Your plan is stored on this device.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── RIGHT RAIL ── -->
+  <aside class="rail" id="feedsPanel" aria-label="Live city feeds">
+    <section class="panel glass spot">
+      <div class="panel-head">
+        <h2>Corridor Congestion</h2>
+        <span class="panel-tag sim-tag">simulated</span>
+      </div>
+      <ul id="corridorFeed" class="corridor-feed"></ul>
+    </section>
+
+    <section class="panel glass spot weather-card" id="weatherCard">
+      <div class="panel-head">
+        <h2>Weather</h2>
+        <span class="panel-tag sim-tag">simulated</span>
+      </div>
+      <div class="weather-main">
+        <div>
+          <div class="weather-temp"><span id="weatherTemp">—</span>°C</div>
+          <div class="weather-cond" id="weatherCond">—</div>
+        </div>
+        <canvas id="weatherGauge" class="weather-gauge" width="96" height="96" aria-hidden="true"></canvas>
+      </div>
+      <dl class="weather-grid">
+        <div><dt>Humidity</dt><dd id="weatherHumidity">—</dd></div>
+        <div><dt>Rain chance</dt><dd id="weatherRain">—</dd></div>
+        <div><dt>Wind</dt><dd id="weatherWind">—</dd></div>
+        <div><dt>Feels like</dt><dd id="weatherFeels">—</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel glass spot metro-card" id="metroCard">
+      <div class="panel-head">
+        <h2>Chennai Metro</h2>
+        <span class="panel-tag sim-tag">simulated</span>
+      </div>
+      <ul id="metroFeed" class="metro-feed"></ul>
+    </section>
+
+    <section class="panel glass spot alerts-panel">
+      <div class="panel-head">
+        <h2>Predictive Alerts</h2>
+        <span class="panel-tag" id="alertsCount">—</span>
+      </div>
+      <ul id="alertsFeed" class="alerts-feed"></ul>
+    </section>
+
+    <section class="panel glass spot">
+      <div class="panel-head">
+        <h2>Incidents</h2>
+        <span class="panel-tag sim-tag">simulated</span>
+      </div>
+      <ul id="incidentsFeed" class="incidents-feed"></ul>
+    </section>
+  </aside>
+</div>
+
+<footer class="app-footer">
+  <p>PulseGrid — The city, in real time. · Curated knowledge base + simulated telemetry for demonstration. <strong>Not live government feeds.</strong> Verify critical decisions with official sources (CMRL, IMD, Greater Chennai Corporation, Chennai Traffic Police).</p>
+  <p class="footer-meta mono" id="footerMeta">Knowledge base: — documents · Engine: —</p>
+</footer>
+
+<!-- Mobile bottom nav -->
+<nav class="bottom-nav glass" aria-label="Sections">
+  <a href="#mapPanel"><span aria-hidden="true">◎</span>Map</a>
+  <a href="#askPanel"><span aria-hidden="true">✦</span>Ask</a>
+  <a href="#feedsPanel"><span aria-hidden="true">≋</span>Feeds</a>
+  <a href="#agentsPanel"><span aria-hidden="true">⬡</span>Agents</a>
+</nav>
+
+<!-- ══════════════ ZONE DRAWER ══════════════ -->
+<div class="drawer-scrim hidden" id="drawerScrim"></div>
+<aside class="zone-drawer glass hidden" id="zoneDrawer" role="dialog" aria-modal="false"
+       aria-labelledby="zoneDrawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <h2 id="zoneDrawerTitle">Zone</h2>
+      <span class="drawer-type" id="zoneDrawerType">—</span>
+    </div>
+    <button class="icon-btn" id="zoneDrawerClose" type="button" aria-label="Close zone details">✕</button>
+  </div>
+  <p class="drawer-desc" id="zoneDrawerDesc"></p>
+  <div class="drawer-stats">
+    <div class="drawer-stat"><span class="ds-label">Congestion now</span><span class="ds-value" id="zoneCongestion">—</span><div class="meter-track"><div class="meter-fill" id="zoneCongestionBar"></div></div></div>
+    <div class="drawer-stat"><span class="ds-label">Flood risk</span><span class="ds-value" id="zoneFlood">—</span><div class="meter-track"><div class="meter-fill flood" id="zoneFloodBar"></div></div></div>
+    <div class="drawer-stat"><span class="ds-label">Baseline load</span><span class="ds-value" id="zoneBase">—</span><div class="meter-track"><div class="meter-fill base" id="zoneBaseBar"></div></div></div>
+  </div>
+  <h3 class="drawer-subhead">Local knowledge</h3>
+  <ul class="drawer-docs" id="zoneDocs"></ul>
+  <button class="btn btn-primary drawer-ask" id="zoneAskBtn" type="button">Ask PulseGrid about this zone →</button>
+</aside>
+
+<!-- ══════════════ COMMAND PALETTE ══════════════ -->
+<div class="modal-scrim hidden" id="paletteModal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="palette glass">
+    <div class="palette-input-wrap">
+      <span class="palette-icon" aria-hidden="true">⌘</span>
+      <input id="paletteInput" class="palette-input" type="text" placeholder="Ask, jump to a zone, or run an action…"
+             aria-label="Command palette search" autocomplete="off">
+      <kbd>Esc</kbd>
+    </div>
+    <ul id="paletteList" class="palette-list" role="listbox" aria-label="Commands"></ul>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> run</span><span>PulseGrid command palette</span></div>
+  </div>
+</div>
+
+<!-- ══════════════ SETTINGS ══════════════ -->
+<div class="modal-scrim hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="settings glass">
+    <div class="settings-head">
+      <h2 id="settingsTitle">Settings</h2>
+      <button class="icon-btn" id="settingsClose" type="button" aria-label="Close settings">✕</button>
+    </div>
+
+    <div class="setting-group">
+      <span class="setting-label">Answer engine</span>
+      <div class="segmented" role="radiogroup" aria-label="Answer engine mode">
+        <button type="button" class="segment" id="modeDemoBtn" role="radio" aria-checked="true">
+          <strong>Demo</strong><small>Offline synthesis, no key</small>
+        </button>
+        <button type="button" class="segment" id="modeGeminiBtn" role="radio" aria-checked="false">
+          <strong>Gemini</strong><small>Your key, streamed answers</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="setting-group" id="geminiGroup">
+      <label class="setting-label" for="apiKeyInput">Gemini API key</label>
+      <div class="key-row">
+        <input id="apiKeyInput" class="text-input mono" type="password" placeholder="AIza…"
+               autocomplete="off" spellcheck="false" aria-describedby="keyPrivacy">
+        <button class="btn btn-ghost" id="clearKeyBtn" type="button">Clear</button>
+      </div>
+      <p class="setting-note" id="keyPrivacy">Stored only in this browser's local storage and sent only to Google's Gemini API. Never logged, never shared. Get a free key at
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a>.</p>
+      <label class="setting-label" for="modelSelect">Model</label>
+      <select id="modelSelect" class="text-input"></select>
+    </div>
+
+    <div class="setting-group">
+      <label class="setting-label" for="voiceLangSelect">Voice language</label>
+      <select id="voiceLangSelect" class="text-input">
+        <option value="en-IN">English (India) — en-IN</option>
+        <option value="ta-IN">தமிழ் (India) — ta-IN</option>
+      </select>
+      <label class="toggle-row" for="ttsToggle">
+        <span><strong>Speak answers</strong><small>Read each answer aloud when it finishes</small></span>
+        <input type="checkbox" id="ttsToggle" class="toggle">
+      </label>
+    </div>
+
+    <div class="settings-foot">
+      <button class="btn btn-primary" id="settingsSave" type="button">Save settings</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="data/chennai.js"></script>
+<script src="js/rag.js"></script>
+<script src="js/agents.js"></script>
+<script src="js/gemini.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+<script src="js/polish.js"></script>
+<script src="js/features.js"></script>
+<script src="js/enhance.js"></script>
+<script src="js/citylife.js"></script>
+<script src="js/citylife-ui.js"></script>
+<script src="js/iso3d.js"></script>
+</body>
+</html>

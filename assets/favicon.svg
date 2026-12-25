@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PulseGrid favicon: simplified pin + skyline + neural nodes,
+     bold strokes so it stays legible at 32×32 and 16×16. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="PulseGrid">
+  <title>PulseGrid</title>
+  <defs>
+    <linearGradient id="f-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8f542"/>
+      <stop offset="1" stop-color="#9dc72e"/>
+    </linearGradient>
+    <clipPath id="f-pin-clip">
+      <path d="M32 3C19.8 3 10 12.6 10 24.4 10 39.6 32 61 32 61s22-21.4 22-36.6C54 12.6 44.2 3 32 3z"/>
+    </clipPath>
+  </defs>
+  <rect width="64" height="64" rx="13" fill="#0a0a0b"/>
+  <path d="M32 3C19.8 3 10 12.6 10 24.4 10 39.6 32 61 32 61s22-21.4 22-36.6C54 12.6 44.2 3 32 3z"
+        fill="#111113" stroke="url(#f-grad)" stroke-width="3.4" stroke-linejoin="round"/>
+  <g clip-path="url(#f-pin-clip)">
+    <g fill="url(#f-grad)">
+      <rect x="16" y="32" width="7" height="24" rx="1.6"/>
+      <rect x="25" y="24" width="8" height="32" rx="1.6"/>
+      <rect x="35" y="29" width="7" height="27" rx="1.6"/>
+      <rect x="44" y="36" width="6" height="20" rx="1.6"/>
+    </g>
+    <g stroke="#c8f542" stroke-width="2">
+      <line x1="19.5" y1="28" x2="29" y2="19"/>
+      <line x1="29" y1="19" x2="38.5" y2="25"/>
+      <line x1="38.5" y1="25" x2="47" y2="32"/>
+    </g>
+    <circle cx="19.5" cy="28" r="3.4" fill="#111113" stroke="#e8f7b0" stroke-width="2"/>
+    <circle cx="38.5" cy="25" r="3.4" fill="#111113" stroke="#e8f7b0" stroke-width="2"/>
+    <circle cx="29" cy="19" r="4.6" fill="#c8f542" stroke="#f4f2ec" stroke-width="2"/>
+  </g>
+</svg>
